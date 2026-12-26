@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#E8F6FF">
+<title>東京 ＆ 富士山跨年 7 天 6 夜｜Nicole ♥ Marco 旅遊手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="photo-mode-b">
+
+<!-- Lightbox Zoom (Plan A: Pinch + Zoom Controls) -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button type="button" id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div id="lightbox-stage" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <div id="lightbox-cap"></div>
+  <div class="lb-controls" onclick="event.stopPropagation()">
+    <button type="button" class="lb-zbtn" onclick="zoomLightbox(-0.35)">－ 縮小</button>
+    <button type="button" class="lb-zbtn" id="lb-zoom-lbl" onclick="resetZoom()">100%</button>
+    <button type="button" class="lb-zbtn" onclick="zoomLightbox(0.35)">＋ 放大</button>
+  </div>
+</div>
+
+<!-- Sticky Top Bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand" onclick="goPage('home')">☁️ 東京＆富士山 2026–2027</div>
+      <span class="preview-tag">Nicole ♥ Marco · 2026–2027</span>
+    </div>
+    <nav class="nav-bar" id="top-nav">
+      <button type="button" class="nav-pill active" data-page="home" onclick="goPage('home')">🏠 首頁</button>
+      <div class="dropdown-wrap">
+        <button type="button" class="nav-pill" id="itin-dropdown-btn" onclick="toggleDropdown(event)">📅 行程表 ▾</button>
+        <div class="dropdown-menu" id="itin-dropdown">
+          <button type="button" class="dd-item" data-page="day1" onclick="goPage('day1')"><span class="dd-day">Day 1 · 12/28 (一)</span><span class="dd-sub">池袋＆秋葉原</span></button>
+          <button type="button" class="dd-item" data-page="day2" onclick="goPage('day2')"><span class="dd-day">Day 2 · 12/29 (二)</span><span class="dd-sub">築地台場＆神秘夜 ♥</span></button>
+          <button type="button" class="dd-item" data-page="day3" onclick="goPage('day3')"><span class="dd-day">Day 3 · 12/30 (三)</span><span class="dd-sub">原宿涉谷新宿</span></button>
+          <button type="button" class="dd-item" data-page="day4" onclick="goPage('day4')"><span class="dd-day">Day 4 · 12/31 (四)</span><span class="dd-sub">富士急跨年</span></button>
+          <button type="button" class="dd-item" data-page="day5" onclick="goPage('day5')"><span class="dd-day">Day 5 · 01/01 (五)</span><span class="dd-sub">山中湖天鵝日落</span></button>
+          <button type="button" class="dd-item" data-page="day6" onclick="goPage('day6')"><span class="dd-day">Day 6 · 01/02 (六)</span><span class="dd-sub">下吉田＆河口湖</span></button>
+          <button type="button" class="dd-item" data-page="day7" onclick="goPage('day7')"><span class="dd-day">Day 7 · 01/03 (日)</span><span class="dd-sub">成田 T2 返港</span></button>
+        </div>
+      </div>
+      <button type="button" class="nav-pill" data-page="maps" onclick="goPage('maps')">🗺️ 地圖</button>
+      <button type="button" class="nav-pill" data-page="weather" onclick="goPage('weather')">🌤️ 天氣</button>
+      <button type="button" class="nav-pill pink-tab" data-page="checklist" onclick="goPage('checklist')">✅ 清單</button>
+      <button type="button" class="nav-pill" data-page="tips" onclick="goPage('tips')">🍮 美食</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ==================== HOME ==================== -->
+<section id="page-home" class="page active">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_home.jpg" alt="Cinnamoroll Home Banner"></div>
+  <div class="hero">
+    <div class="hero-badge">☁️ CINNAMOROLL WINTER 2026–2027 ☁️</div>
+    <h1>東京 ＆ 富士山跨年 7 天 6 夜超詳細歡樂網站</h1>
+    <p>📅 2026/12/28（一）— 2027/01/03（日）｜👫 Nicole ♥ Marco</p>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn" onclick="goPage('day1')">🗓️ 開始睇 Day 1 行程</button>
+      <button type="button" class="btn pink" onclick="goPage('maps')">🗺️ 睇我嘅 My Map</button>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <span class="pill sky">✈️ 往返航班</span>
+      <div style="font-weight:800;font-size:15px;margin:4px 0;">大灣區航空（香港 ↔ 成田 T2）</div>
+      <div style="font-size:13px;color:var(--cocoa-soft);">去：12/28 HB320 09:05→14:10<br>回：1/3 HB2327 16:05→20:45<br>每人 20kg 託運＋7kg 手提</div>
+    </div>
+    <div class="card pink">
+      <span class="pill pink">🏨 三間確認酒店</span>
+      <div style="font-weight:800;font-size:15px;margin:4px 0;">池袋 → 河口湖 → 秋葉原</div>
+      <div style="font-size:13px;color:var(--cocoa-soft);">12/28–31 池袋星際廣場（3晚含早）<br>12/31–1/2 富士之山度假式酒店（2晚）<br>1/2–1/3 VIA INN 秋葉原（1晚）</div>
+    </div>
+    <div class="card mint">
+      <span class="pill mint">🚌 富士山交通安排</span>
+      <div style="font-weight:800;font-size:15px;margin:4px 0;">高速巴士 ＋ 1/1 觀光 1 日券</div>
+      <div style="font-size:13px;color:var(--cocoa-soft);">去：12/31 11:30 涉谷 5F→河口湖<br>回：1/2 18:15 河口湖→秋葉原<br>1/1 富士山觀光巴士 1 日券</div>
+    </div>
+  </div>
+
+  <!-- Route Map: Plan C (Zone Switcher) + Plan A (Pinch & Button Zoom Lightbox) -->
+  <div class="section-title">🗺️ 7 天歡樂路線示意圖（分區放大 ＋ 點圖雙指／按鈕縮放）</div>
+  <div class="card">
+    <div class="route-tabs">
+      <button type="button" class="route-tab active" onclick="switchRouteView('full', this)">🗺️ 7 天全景</button>
+      <button type="button" class="route-tab" onclick="switchRouteView('tokyo', this)">🗼 東京市區放大</button>
+      <button type="button" class="route-tab" onclick="switchRouteView('fuji', this)">🗻 富士山區放大</button>
+    </div>
+    <div id="route-full" class="route-pane active">
+      <figure class="photo-card" onclick="openLightbox(this.querySelector('img').src, '7 天東京－富士山歡樂路線示意圖（全景）')">
+        <img src="assets/images/maps/route_map_7days.jpg" alt="7天路線全景" style="width:100%;display:block;">
+        <figcaption>🔍 點圖打開全螢幕縮放檢視器（支援雙指縮放／放大掣細看地標）</figcaption>
+      </figure>
+    </div>
+    <div id="route-tokyo" class="route-pane">
+      <figure class="photo-card" onclick="openLightbox(this.querySelector('img').src, '東京市區放大圖（D1–D3, D7）')">
+        <img src="assets/images/maps/route_map_tokyo.jpg" alt="東京市區放大圖" style="width:100%;display:block;">
+        <figcaption>🗼 東京市區局部放大（D1 池袋秋葉原 · D2 築地銀座台場 · D3 原宿涉谷新宿 · D7 返港）</figcaption>
+      </figure>
+    </div>
+    <div id="route-fuji" class="route-pane">
+      <figure class="photo-card" onclick="openLightbox(this.querySelector('img').src, '富士山區放大圖（D4–D6）')">
+        <img src="assets/images/maps/route_map_fuji.jpg" alt="富士山區放大圖" style="width:100%;display:block;">
+        <figcaption>🗻 富士山區局部放大（D4 富士急跨年 · D5 山中湖天鵝 · D6 下吉田＆河口湖纜車）</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="section-title pink">⚡ 7 天行程快捷鍵（點一下直接跳去該日行程！）</div>
+  <div class="quick-day-grid">
+    <button type="button" class="qday-btn" onclick="goPage('day1')"><span class="qday-num">Day 1 · 12/28 (一)</span><span class="qday-sub">抵成田 · 池袋和牛 · 秋葉原</span></button>
+    <button type="button" class="qday-btn pink" onclick="goPage('day2')"><span class="qday-num">Day 2 · 12/29 (二) ♥</span><span class="qday-sub">築地 · 銀座台場 · 神秘夜</span></button>
+    <button type="button" class="qday-btn" onclick="goPage('day3')"><span class="qday-num">Day 3 · 12/30 (三)</span><span class="qday-sub">原宿涉谷血拼 · 新宿甜品</span></button>
+    <button type="button" class="qday-btn mint" onclick="goPage('day4')"><span class="qday-num">Day 4 · 12/31 (四)</span><span class="qday-sub">河口湖 · 富士急跨年燈飾</span></button>
+    <button type="button" class="qday-btn mint" onclick="goPage('day5')"><span class="qday-num">Day 5 · 01/01 (五)</span><span class="qday-sub">山中湖天鵝 · 鬆餅 · 日落</span></button>
+    <button type="button" class="qday-btn" onclick="goPage('day6')"><span class="qday-num">Day 6 · 01/02 (六)</span><span class="qday-sub">下吉田 · 河口湖纜車 · 返秋葉原</span></button>
+    <button type="button" class="qday-btn pink" onclick="goPage('day7')"><span class="qday-num">Day 7 · 01/03 (日)</span><span class="qday-sub">成田 T2 採買 · 平安返港</span></button>
+    <button type="button" class="qday-btn" onclick="goPage('maps')"><span class="qday-num">🗺️ 專屬 My Map</span><span class="qday-sub">一鍵開啟互動地圖</span></button>
+  </div>
+
+  <div class="card butter" style="font-size:13.5px;">
+    🔒 <b>私隱提示</b>：本網站只放公開安全的行程、實景相、地圖、即時天氣與清單；所有機票確認碼、酒店 PIN 碼及電子票請於手機相簿離線查看！
+  </div>
+</section>
+
+<!-- ==================== DAY 1 ==================== -->
+<section id="page-day1" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day1.jpg" alt="Day 1 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">✦ DAY 1｜2026/12/28（週一）</div>
+    <h1>抵達成田 → 池袋和牛壽喜燒 → 秋葉原 3 店快閃</h1>
+    <p>🏨 池袋星際廣場酒店（Check-in 16:00 起｜連住 3 晚含早）</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day1', this)">📂 展開全日相片</button>
+    </div>
+  <div class="timeline">
+    
+    <div class="slot ">
+      <div class="slot-time">09:05–14:10</div>
+      <div class="slot-body">
+        <div class="slot-title">✈️ 香港 T2 → 成田 T2（HB320）</div>
+        <div class="slot-meta">飛行 4h05m｜大灣區航空</div>
+        <p class="slot-desc">記得 12/27 09:05 準時網上預辦登機！抵達成田後預留 45–60 分鐘過關（手機出示 Visit Japan Web QR Code）及取行李。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-1" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-1" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d7_05_gba_plane.jpg" alt="大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d7_02_narita_airport.jpg" alt="成田國際機場全景（預留 3.5–4 小時輕鬆採買）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%202" target="_blank" rel="noopener">📍 成田機場 T2</a></div>
+          <div class="slot-photos-collapse" id="slot-p-1">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）')">
+              <div class="photo-box"><img src="assets/images/photos/d7_05_gba_plane.jpg" alt="大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）" loading="lazy"></div>
+              <figcaption>大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '成田國際機場全景（預留 3.5–4 小時輕鬆採買）')">
+              <div class="photo-box"><img src="assets/images/photos/d7_02_narita_airport.jpg" alt="成田國際機場全景（預留 3.5–4 小時輕鬆採買）" loading="lazy"></div>
+              <figcaption>成田國際機場全景（預留 3.5–4 小時輕鬆採買）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">14:50–16:20</div>
+      <div class="slot-body">
+        <div class="slot-title">🚄 京成 Skyliner → 日暮里轉 JR → 池袋</div>
+        <div class="slot-meta">成田 T2 直達日暮里最快 36 分鐘</div>
+        <p class="slot-desc">直奔「池袋星際廣場酒店」（〒171-0014 東京都豊島区池袋 2-10-2｜Tel: +81-3-3590-0005）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-2" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-2" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_01_skyliner.jpg" alt="京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Keisei%20Skyliner%20Narita%20Airport%20Terminal%202" target="_blank" rel="noopener">📍 成田 T2 Skyliner</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Nippori%20Station%20Tokyo" target="_blank" rel="noopener">📍 日暮里駅</a></div>
+          <div class="slot-photos-collapse" id="slot-p-2">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_01_skyliner.jpg" alt="京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）" loading="lazy"></div>
+              <figcaption>京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">16:30–16:55</div>
+      <div class="slot-body">
+        <div class="slot-title">🏨 辦理入住 ＆ 輕裝出發</div>
+        <div class="slot-meta">Check-in 16:00 起｜池袋西口 C6 出口步行 1 分鐘</div>
+        <p class="slot-desc">放好大件行李輕裝出門！前台另付東京住宿稅約 ¥100–200/人/晚。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-3" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-3" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_hotel_star_plaza.jpg" alt="池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Star%20Plaza%20Ikebukuro%20Tokyo" target="_blank" rel="noopener">📍 池袋星際廣場酒店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-3">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_hotel_star_plaza.jpg" alt="池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）" loading="lazy"></div>
+              <figcaption>池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">17:00–18:10</div>
+      <div class="slot-body">
+        <div class="slot-title">🍲 早晚餐：WAGYU SUKIYAKI 極〜GOKU〜</div>
+        <div class="slot-meta">10:00–23:00｜池袋東口徒步 5 分｜可 Walk-in</div>
+        <p class="slot-desc">招牌和牛壽喜燒、掃碼點單有中英文；該店可不預約，17:00 直接前往即可（+81-90-9744-6771）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-4" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-4" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_02_goku_sukiyaki.jpg" alt="WAGYU SUKIYAKI 極〜GOKU〜 招牌和牛壽喜燒" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=WAGYU%20SUKIYAKI%20%E6%A5%B5%20GOKU%20Ikebukuro" target="_blank" rel="noopener">📍 WAGYU SUKIYAKI 極</a></div>
+          <div class="slot-photos-collapse" id="slot-p-4">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'WAGYU SUKIYAKI 極〜GOKU〜 招牌和牛壽喜燒')">
+              <div class="photo-box"><img src="assets/images/photos/d1_02_goku_sukiyaki.jpg" alt="WAGYU SUKIYAKI 極〜GOKU〜 招牌和牛壽喜燒" loading="lazy"></div>
+              <figcaption>WAGYU SUKIYAKI 極〜GOKU〜 招牌和牛壽喜燒</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">18:15–18:35</div>
+      <div class="slot-body">
+        <div class="slot-title">🚃 JR 山手線：池袋 → 秋葉原</div>
+        <div class="slot-meta">車程約 20 分鐘</div>
+        <p class="slot-desc">準時出發，搶在 20:00 關門前逛完前兩間！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-5" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-5" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_03_akihabara_night.jpg" alt="秋葉原中央通夜景（傍晚 3 店快閃戰場）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Akihabara%20Station%20Tokyo" target="_blank" rel="noopener">📍 JR 秋葉原駅</a></div>
+          <div class="slot-photos-collapse" id="slot-p-5">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '秋葉原中央通夜景（傍晚 3 店快閃戰場）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_03_akihabara_night.jpg" alt="秋葉原中央通夜景（傍晚 3 店快閃戰場）" loading="lazy"></div>
+              <figcaption>秋葉原中央通夜景（傍晚 3 店快閃戰場）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot alert">
+      <div class="slot-time">18:40–20:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🎮 秋葉原快閃：① 無線電會館 ② Super Potato</div>
+        <div class="slot-meta">⚠️ 兩店皆 20:00 準時關門！</div>
+        <p class="slot-desc">先衝 ① 秋葉原無線電會館（3F K-BOOKS / Lashinbang），再衝 ② Super Potato 復古電玩店。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-6" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-6" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_04_radio_kaikan.jpg" alt="① 秋葉原無線電會館（20:00 關門先衝！）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d1_05_super_potato.jpg" alt="② Super Potato 復古電玩店（20:00 關門）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Akihabara%20Radio%20Kaikan" target="_blank" rel="noopener">📍 ① 秋葉原無線電會館</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Super%20Potato%20Akihabara" target="_blank" rel="noopener">📍 ② Super Potato</a></div>
+          <div class="slot-photos-collapse" id="slot-p-6">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '① 秋葉原無線電會館（20:00 關門先衝！）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_04_radio_kaikan.jpg" alt="① 秋葉原無線電會館（20:00 關門先衝！）" loading="lazy"></div>
+              <figcaption>① 秋葉原無線電會館（20:00 關門先衝！）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '② Super Potato 復古電玩店（20:00 關門）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_05_super_potato.jpg" alt="② Super Potato 復古電玩店（20:00 關門）" loading="lazy"></div>
+              <figcaption>② Super Potato 復古電玩店（20:00 關門）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">20:00–20:45</div>
+      <div class="slot-body">
+        <div class="slot-title">✨ 秋葉原壓軸：③ Animate 秋葉原</div>
+        <div class="slot-meta">10:00–21:00 營業</div>
+        <p class="slot-desc">多一小時緩衝慢慢逛！附近神田神社日後日間路過可順訪。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-7" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-7" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_06_animate.jpg" alt="③ Animate 秋葉原（營業至 21:00 壓軸逛）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Animate%20Akihabara" target="_blank" rel="noopener">📍 ③ Animate 秋葉原</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Kanda%20Myojin%20Shrine%20Tokyo" target="_blank" rel="noopener">📍 神田明神</a></div>
+          <div class="slot-photos-collapse" id="slot-p-7">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '③ Animate 秋葉原（營業至 21:00 壓軸逛）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_06_animate.jpg" alt="③ Animate 秋葉原（營業至 21:00 壓軸逛）" loading="lazy"></div>
+              <figcaption>③ Animate 秋葉原（營業至 21:00 壓軸逛）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">21:00 後</div>
+      <div class="slot-body">
+        <div class="slot-title">🍜 返回池袋休息（宵夜選配）</div>
+        <div class="slot-meta">JR 山手線返池袋</div>
+        <p class="slot-desc">宵夜備案：天下壽司（21:30 截單）或 無敵家拉麵。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-8" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-8" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_ikebukuro_night.jpg" alt="池袋宵夜備案：人氣無敵家拉麵（濃厚豚骨湯底）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Mutekiya%20Ramen%20Ikebukuro" target="_blank" rel="noopener">📍 無敵家拉麵</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Tenka%20Sushi%20Ikebukuro" target="_blank" rel="noopener">📍 天下壽司 池袋</a></div>
+          <div class="slot-photos-collapse" id="slot-p-8">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '池袋宵夜備案：人氣無敵家拉麵（濃厚豚骨湯底）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_ikebukuro_night.jpg" alt="池袋宵夜備案：人氣無敵家拉麵（濃厚豚骨湯底）" loading="lazy"></div>
+              <figcaption>池袋宵夜備案：人氣無敵家拉麵（濃厚豚骨湯底）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="day-footer-nav">
+      <span class="day-nav-spacer"></span>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn day-nav-btn" onclick="goPage('day2')">Day 2 ➡️</button>
+    </div>
+</section>
+
+<!-- ==================== DAY 2 ==================== -->
+<section id="page-day2" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day2.jpg" alt="Day 2 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge pink">♥ DAY 2｜2026/12/29（週二）</div>
+    <h1>築地＆銀座＆豐洲＆台場 → 晚上神秘安排 ♥</h1>
+    <p>🏨 池袋星際廣場酒店｜🎁 晚上由 Marco 專屬帶路，不用做功課，當晚現場揭曉喔 ♥</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day2', this)">📂 展開全日相片</button>
+    </div>
+  <div class="timeline">
+    
+    <div class="slot ">
+      <div class="slot-time">08:30–11:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🐟 築地場外市場 ＆ 焼うお いし川</div>
+        <div class="slot-meta">有樂町線／大江戶線至築地市場站</div>
+        <p class="slot-desc">排周杰倫同款烤魚 Omakase／三色丼、吃玉子燒；備選「築地 鮨山治」（08:00–17:00，¥5,500 10 件手握壽司）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-9" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-9" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d2_01_tsukiji_market.jpg" alt="築地場外市場（上午覓食烤魚與玉子燒）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d2_02_yakiuo_ishikawa.jpg" alt="築地 焼うお いし川（周杰倫同款烤魚名店）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsukiji%20Outer%20Market%20Tokyo" target="_blank" rel="noopener">📍 築地場外市場</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsukiji%20Yakiuo%20Ishikawa" target="_blank" rel="noopener">📍 焼うお いし川</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsukiji%20Sushi%20Yamaharu" target="_blank" rel="noopener">📍 築地 鮨山治</a></div>
+          <div class="slot-photos-collapse" id="slot-p-9">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '築地場外市場（上午覓食烤魚與玉子燒）')">
+              <div class="photo-box"><img src="assets/images/photos/d2_01_tsukiji_market.jpg" alt="築地場外市場（上午覓食烤魚與玉子燒）" loading="lazy"></div>
+              <figcaption>築地場外市場（上午覓食烤魚與玉子燒）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '築地 焼うお いし川（周杰倫同款烤魚名店）')">
+              <div class="photo-box"><img src="assets/images/photos/d2_02_yakiuo_ishikawa.jpg" alt="築地 焼うお いし川（周杰倫同款烤魚名店）" loading="lazy"></div>
+              <figcaption>築地 焼うお いし川（周杰倫同款烤魚名店）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">11:45–13:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🐻 銀座：ナガノマーケット GINZA（自嘲熊）</div>
+        <div class="slot-meta">築地步行／地鐵至銀座</div>
+        <p class="slot-desc">買自嘲熊周邊、逛銀座百貨與人氣甜點店。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-10" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-10" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d2_nagano_market.jpg" alt="銀座 ナガノマーケット GINZA（超人氣巨型自嘲熊打卡位）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Nagano%20Market%20Ginza%20Tokyo" target="_blank" rel="noopener">📍 ナガノマーケット GINZA</a></div>
+          <div class="slot-photos-collapse" id="slot-p-10">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '銀座 ナガノマーケット GINZA（超人氣巨型自嘲熊打卡位）')">
+              <div class="photo-box"><img src="assets/images/photos/d2_nagano_market.jpg" alt="銀座 ナガノマーケット GINZA（超人氣巨型自嘲熊打卡位）" loading="lazy"></div>
+              <figcaption>銀座 ナガノマーケット GINZA（超人氣巨型自嘲熊打卡位）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">13:30–15:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🥞 豐洲 千客萬來 ＆ 周邊甜品</div>
+        <div class="slot-meta">百合海鷗號／巴士往豐洲</div>
+        <p class="slot-desc">逛江戶風情千客萬來、浅草茶屋 たばねのし（可麗餅）、R.O.STAR Seaside Terrace。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-11" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-11" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d2_03_toyosu_senkyaku.jpg" alt="豐洲 千客萬來（江戶風情美食街與甜品）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Toyosu%20Senkyaku%20Banrai" target="_blank" rel="noopener">📍 豐洲 千客萬來</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Asakusa%20Chaya%20Tabanenoshi%20Toyosu" target="_blank" rel="noopener">📍 浅草茶屋 たばねのし</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=R.O.STAR%20Toyosu" target="_blank" rel="noopener">📍 R.O.STAR</a></div>
+          <div class="slot-photos-collapse" id="slot-p-11">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '豐洲 千客萬來（江戶風情美食街與甜品）')">
+              <div class="photo-box"><img src="assets/images/photos/d2_03_toyosu_senkyaku.jpg" alt="豐洲 千客萬來（江戶風情美食街與甜品）" loading="lazy"></div>
+              <figcaption>豐洲 千客萬來（江戶風情美食街與甜品）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot alert">
+      <div class="slot-time">15:45–17:45</div>
+      <div class="slot-body">
+        <div class="slot-title">🎨 台場：梵高展廊 RÊVE DES LUMIÈRES</div>
+        <div class="slot-meta">12 月平日 11:00–20:00（最後入場 19:30）</div>
+        <p class="slot-desc">【門票：Deal with later】日時指定制，當日視進度官網即時買票（現場不售票）。<br><a class='btn soft' style='margin-top:8px;' href='https://tdp.tv-asahi.co.jp/reve-lumieres/tickets.php' target='_blank'>🎫 梵高展廊官網購票</a></p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-12" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-12" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d2_04_reve_lumieres.jpg" alt="台場 梵高展廊 RÊVE DES LUMIÈRES（沉浸光影展）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Reve%20des%20Lumieres%20Odaiba%20Tokyo" target="_blank" rel="noopener">📍 梵高展廊 RÊVE DES LUMIÈRES</a></div>
+          <div class="slot-photos-collapse" id="slot-p-12">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '台場 梵高展廊 RÊVE DES LUMIÈRES（沉浸光影展）')">
+              <div class="photo-box"><img src="assets/images/photos/d2_04_reve_lumieres.jpg" alt="台場 梵高展廊 RÊVE DES LUMIÈRES（沉浸光影展）" loading="lazy"></div>
+              <figcaption>台場 梵高展廊 RÊVE DES LUMIÈRES（沉浸光影展）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">18:30–20:30</div>
+      <div class="slot-body">
+        <div class="slot-title">★ 神秘安排 ♥</div>
+        <div class="slot-meta">Marco 帶路（詳情保密 🤫）</div>
+        <p class="slot-desc">Marco 預先準備好的神秘安排，不用做功課，跟著走就可以，當晚現場揭曉 ♥</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-13" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-13" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d2_05_mystery_cinnamoroll.jpg" alt="Day 2 晚上：Marco 專屬神秘安排，當晚現場揭曉 ♥" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          
+          <div class="slot-photos-collapse" id="slot-p-13">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'Day 2 晚上：Marco 專屬神秘安排，當晚現場揭曉 ♥')">
+              <div class="photo-box"><img src="assets/images/photos/d2_05_mystery_cinnamoroll.jpg" alt="Day 2 晚上：Marco 專屬神秘安排，當晚現場揭曉 ♥" loading="lazy"></div>
+              <figcaption>Day 2 晚上：Marco 專屬神秘安排，當晚現場揭曉 ♥</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">21:00–22:30</div>
+      <div class="slot-body">
+        <div class="slot-title">★ 神秘安排（續） ♥</div>
+        <div class="slot-meta">Marco 帶路（詳情保密 ✨）</div>
+        <p class="slot-desc">延續今晚的神秘行程，輕鬆享受二人世界 ♥</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-14" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-14" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/cover_cinnamoroll.jpg" alt="手繪封面：東京鐵塔跨年煙火 × 冬季富士山 × 山中湖白天鵝 × 大耳狗" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          
+          <div class="slot-photos-collapse" id="slot-p-14">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '手繪封面：東京鐵塔跨年煙火 × 冬季富士山 × 山中湖白天鵝 × 大耳狗')">
+              <div class="photo-box"><img src="assets/images/photos/cover_cinnamoroll.jpg" alt="手繪封面：東京鐵塔跨年煙火 × 冬季富士山 × 山中湖白天鵝 × 大耳狗" loading="lazy"></div>
+              <figcaption>手繪封面：東京鐵塔跨年煙火 × 冬季富士山 × 山中湖白天鵝 × 大耳狗</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="day-footer-nav">
+      <button type="button" class="btn soft day-nav-btn" onclick="goPage('day1')">⬅️ Day 1</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn day-nav-btn" onclick="goPage('day3')">Day 3 ➡️</button>
+    </div>
+</section>
+
+<!-- ==================== DAY 3 ==================== -->
+<section id="page-day3" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day3.jpg" alt="Day 3 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">★ DAY 3｜2026/12/30（週三）｜點擊切換方案 A / B</div>
+    <h1>原宿＆涉谷購物血拼 → 新宿 Sanrio House ＆ 甜點</h1>
+    <p>🏨 池袋星際廣場酒店（最後一晚！記得整理翌日河口湖 2 日輕便過夜袋）</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day3', this)">📂 展開全日相片</button>
+    </div>
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" onclick="switchPlan('A', this)">🎀 方案 A：經典順路購物＋甜點線</button>
+    <button type="button" class="tab-btn" onclick="switchPlan('B', this)">☁️ 方案 B：早場必衝大耳狗展線</button>
+  </div>
+  <div id="plan-A" class="plan-pane active">
+    <div class="timeline">
+      
+    <div class="slot ">
+      <div class="slot-time">09:30–11:00</div>
+      <div class="slot-body">
+        <div class="slot-title">⛩️ 東鄉神社 → Harry Potter Shop Harajuku</div>
+        <div class="slot-meta">JR 原宿站步行 3 分｜神社冬季 06:30–17:00</div>
+        <p class="slot-desc">必買三麗鷗御守（大耳狗／美樂蒂／布丁狗）＆剪紙御朱印；順逛哈利波特原宿店。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-15" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-15" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_02_togo_shrine.jpg" alt="原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Togo%20Shrine%20Harajuku%20Tokyo" target="_blank" rel="noopener">📍 東鄉神社</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Harry%20Potter%20Shop%20Harajuku%20Tokyo" target="_blank" rel="noopener">📍 Harry Potter Shop 原宿</a></div>
+          <div class="slot-photos-collapse" id="slot-p-15">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_02_togo_shrine.jpg" alt="原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）" loading="lazy"></div>
+              <figcaption>原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot alert">
+      <div class="slot-time">11:15–12:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🍝 午餐二選一：麵散 或 EDW yellow Shibuya</div>
+        <div class="slot-meta">原宿步行往涉谷</div>
+        <p class="slot-desc">① <b>麵散</b>（神宮前 6-13-7）：Carbonara 烏龍麵 ¥950+明太子 ¥200<br>② <b>EDW yellow</b>（宇田川町 26-5 B1）：⚠️ 不收現金，須刷卡／Suica！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-16" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-16" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_03_menchirashi.jpg" alt="原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Menchirashi%20Harajuku%20Tokyo" target="_blank" rel="noopener">📍 原宿 麵散</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=EDW%20yellow%20Shibuya%20Tokyo" target="_blank" rel="noopener">📍 EDW yellow 涉谷</a></div>
+          <div class="slot-photos-collapse" id="slot-p-16">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_03_menchirashi.jpg" alt="原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）" loading="lazy"></div>
+              <figcaption>原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot highlight">
+      <div class="slot-time">12:30–16:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🛍️ 涉谷重點血拼：SHIBUYA109 ＋ 澀谷 PARCO</div>
+        <div class="slot-meta">涉谷站周邊步行</div>
+        <p class="slot-desc">主攻 SHIBUYA109 4 牌（ROJITA / pium / evelyn / Liz Lisa）＋ PARCO；備選甜點：喫茶 satella／西村水果聖代。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-17" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-17" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_04_shibuya109.jpg" alt="SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=SHIBUYA109%20Tokyo" target="_blank" rel="noopener">📍 SHIBUYA109</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Shibuya%20PARCO%20Tokyo" target="_blank" rel="noopener">📍 澀谷 PARCO</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Kissa%20Satella%20Shibuya" target="_blank" rel="noopener">📍 喫茶 satella</a></div>
+          <div class="slot-photos-collapse" id="slot-p-17">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_04_shibuya109.jpg" alt="SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）" loading="lazy"></div>
+              <figcaption>SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot ">
+      <div class="slot-time">16:30–18:45</div>
+      <div class="slot-body">
+        <div class="slot-title">🎀 新宿 sanrio house ＋ Cois／Le Souffle</div>
+        <div class="slot-meta">JR 山手線往新宿</div>
+        <p class="slot-desc">逛 LUMINE 新宿 2 店 sanrio house → 嘆 Cois 炙燒巴斯克（新宿 1-15-12）或 Le Souffle 疏乎厘（代代木 3-39-15）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-18" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-18" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_05_cois_basque.jpg" alt="Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=LUMINE%202%20Shinjuku" target="_blank" rel="noopener">📍 新宿 sanrio house</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Cois%20Espresso%20Club%20Shinjuku%20Gyoemmae" target="_blank" rel="noopener">📍 Cois 巴斯克</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Le%20Souffle%20Yoyogi%20Tokyo" target="_blank" rel="noopener">📍 Le Souffle</a></div>
+          <div class="slot-photos-collapse" id="slot-p-18">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_05_cois_basque.jpg" alt="Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）" loading="lazy"></div>
+              <figcaption>Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot ">
+      <div class="slot-time">19:00–20:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🍜 晚餐：沾麵 五之神製作所（備選：風雲兒）</div>
+        <div class="slot-meta">新宿南口步行</div>
+        <p class="slot-desc">必點特製海老蕃茄沾麵！餐後返池袋整理河口湖輕便過夜行李。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-19" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-19" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_06_gonokami.jpg" alt="つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsukemen%20Gonokami%20Seisakusho%20Shinjuku" target="_blank" rel="noopener">📍 沾麵 五之神製作所</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fuunji%20Ramen%20Shinjuku" target="_blank" rel="noopener">📍 備選：風雲兒</a></div>
+          <div class="slot-photos-collapse" id="slot-p-19">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_06_gonokami.jpg" alt="つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）" loading="lazy"></div>
+              <figcaption>つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div id="plan-B" class="plan-pane">
+    <div class="timeline">
+      
+    <div class="slot highlight">
+      <div class="slot-time">09:45–11:30</div>
+      <div class="slot-body">
+        <div class="slot-title">☁️ Fluffy Wonder Cinnamoroll Park（大耳狗展）</div>
+        <div class="slot-meta">池袋搭丸之內線至後樂園站（約 7 分）｜Gallery AaMo</div>
+        <p class="slot-desc">【門票：Deal with later】KKday 預售於入場前 2 天 23:59 截止（最遲 12/28 晚決定）。<br><a class='btn pink' style='margin-top:8px;' href='https://www.kkday.com/en/product/770882?cid=19443&ud1=officialsite' target='_blank'>🎫 KKday 大耳狗展門票</a></p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-20" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-20" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_01_cinnamoroll_park.jpg" alt="Fluffy Wonder Cinnamoroll Park（巨型軟綿綿大耳狗展）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Gallery%20AaMo%20Tokyo%20Dome%20City" target="_blank" rel="noopener">📍 大耳狗展 Gallery AaMo</a></div>
+          <div class="slot-photos-collapse" id="slot-p-20">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'Fluffy Wonder Cinnamoroll Park（巨型軟綿綿大耳狗展）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_01_cinnamoroll_park.jpg" alt="Fluffy Wonder Cinnamoroll Park（巨型軟綿綿大耳狗展）" loading="lazy"></div>
+              <figcaption>Fluffy Wonder Cinnamoroll Park（巨型軟綿綿大耳狗展）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot ">
+      <div class="slot-time">11:45–13:00</div>
+      <div class="slot-body">
+        <div class="slot-title">⛩️ 快閃原宿：東鄉神社 ＋ 午餐（麵散／EDW yellow）</div>
+        <div class="slot-meta">南北線／副都心線往明治神宮前</div>
+        <p class="slot-desc">入手三麗鷗御守後用餐（時間緊湊可略過 Harry Potter Shop）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-21" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-21" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_02_togo_shrine.jpg" alt="原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d3_03_menchirashi.jpg" alt="原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Togo%20Shrine%20Harajuku%20Tokyo" target="_blank" rel="noopener">📍 東鄉神社</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Menchirashi%20Harajuku%20Tokyo" target="_blank" rel="noopener">📍 原宿 麵散</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=EDW%20yellow%20Shibuya%20Tokyo" target="_blank" rel="noopener">📍 EDW yellow 涉谷</a></div>
+          <div class="slot-photos-collapse" id="slot-p-21">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_02_togo_shrine.jpg" alt="原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）" loading="lazy"></div>
+              <figcaption>原宿東鄉神社（三麗鷗大耳狗／美樂蒂御守）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_03_menchirashi.jpg" alt="原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）" loading="lazy"></div>
+              <figcaption>原宿 麵散（人氣 Carbonara 乳酪奶油烏龍麵）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot ">
+      <div class="slot-time">13:15–16:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🛍️ 涉谷主戰場：SHIBUYA109 ＋ 澀谷 PARCO</div>
+        <div class="slot-meta">涉谷站周邊步行</div>
+        <p class="slot-desc">ROJITA / pium / evelyn / Liz Lisa ＋ PARCO。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-22" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-22" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_04_shibuya109.jpg" alt="SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=SHIBUYA109%20Tokyo" target="_blank" rel="noopener">📍 SHIBUYA109</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Shibuya%20PARCO%20Tokyo" target="_blank" rel="noopener">📍 澀谷 PARCO</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Kissa%20Satella%20Shibuya" target="_blank" rel="noopener">📍 喫茶 satella</a></div>
+          <div class="slot-photos-collapse" id="slot-p-22">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_04_shibuya109.jpg" alt="SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）" loading="lazy"></div>
+              <figcaption>SHIBUYA109（ROJITA / pium / evelyn / Liz Lisa）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot ">
+      <div class="slot-time">16:45–19:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🎀 新宿 sanrio house ＋ Cois／Le Souffle</div>
+        <div class="slot-meta">JR 山手線往新宿</div>
+        <p class="slot-desc">逛 sanrio house 及嘆人氣甜品。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-23" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-23" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_05_cois_basque.jpg" alt="Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=LUMINE%202%20Shinjuku" target="_blank" rel="noopener">📍 新宿 sanrio house</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Cois%20Espresso%20Club%20Shinjuku%20Gyoemmae" target="_blank" rel="noopener">📍 Cois 巴斯克</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Le%20Souffle%20Yoyogi%20Tokyo" target="_blank" rel="noopener">📍 Le Souffle</a></div>
+          <div class="slot-photos-collapse" id="slot-p-23">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_05_cois_basque.jpg" alt="Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）" loading="lazy"></div>
+              <figcaption>Cois Espresso Club 新宿御苑前（炙燒巴斯克芝士蛋糕）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+    <div class="slot ">
+      <div class="slot-time">19:00–20:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🍜 晚餐：沾麵 五之神製作所</div>
+        <div class="slot-meta">新宿南口步行</div>
+        <p class="slot-desc">餐後返池袋整理翌日河口湖輕便過夜行李。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-24" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-24" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d3_06_gonokami.jpg" alt="つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsukemen%20Gonokami%20Seisakusho%20Shinjuku" target="_blank" rel="noopener">📍 沾麵 五之神製作所</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fuunji%20Ramen%20Shinjuku" target="_blank" rel="noopener">📍 備選：風雲兒</a></div>
+          <div class="slot-photos-collapse" id="slot-p-24">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）')">
+              <div class="photo-box"><img src="assets/images/photos/d3_06_gonokami.jpg" alt="つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）" loading="lazy"></div>
+              <figcaption>つけ麺 五ノ神製作所（招牌海老蕃茄沾麵）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="card butter" style="margin-top:14px;">
+    <b>✦ SHIBUYA SKY 黃昏票執漏貼士</b>：不定時刷新官網睇入場前 1–2 天退票釋出，若搶到 12/30 黃昏場可在 16:00–17:30 插入登塔！<br>
+    <a class="btn soft" style="margin-top:8px;" href="https://shibuyasky-ticket.triplabo.jp/zt/product/prod_agqchhbawn64ljait24jy4xvm4" target="_blank">🌅 刷新 SHIBUYA SKY 官網</a>
+  </div>
+  
+    <div class="day-footer-nav">
+      <button type="button" class="btn soft day-nav-btn" onclick="goPage('day2')">⬅️ Day 2</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn day-nav-btn" onclick="goPage('day4')">Day 4 ➡️</button>
+    </div>
+</section>
+
+<!-- ==================== DAY 4 ==================== -->
+<section id="page-day4" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day4.jpg" alt="Day 4 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">✦ DAY 4｜2026/12/31（週四・大晦日）</div>
+    <h1>涉谷出發河口湖 → 富士急樂園 ＆ San-X Paradise 跨年</h1>
+    <p>🏨 富士之山度假式酒店（連住 2 晚｜無接駁車）｜🚌 高速巴士 2031 便 11:30 發車（務必 11:15 到！）</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day4', this)">📂 展開全日相片</button>
+    </div>
+  <div class="timeline">
+    
+    <div class="slot ">
+      <div class="slot-time">08:30–10:15</div>
+      <div class="slot-body">
+        <div class="slot-title">🧳 池袋早餐、退房 ＆ 建議寄送大行李</div>
+        <div class="slot-meta">12:00 前退房｜JR 山手線往涉谷</div>
+        <p class="slot-desc">強烈建議用黑貓宅急便由池袋酒店將大行李直寄 1/2 的 VIA INN 秋葉原，兩人帶輕便過夜袋去河口湖！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-25" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-25" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_hotel_star_plaza.jpg" alt="池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Star%20Plaza%20Ikebukuro%20Tokyo" target="_blank" rel="noopener">📍 池袋星際廣場酒店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-25">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_hotel_star_plaza.jpg" alt="池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）" loading="lazy"></div>
+              <figcaption>池袋星際廣場酒店外觀（池袋西口 C6 出口步行 1 分鐘）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">10:30–11:10</div>
+      <div class="slot-body">
+        <div class="slot-title">🍱 涉谷 東急 Foodshow 買便當</div>
+        <div class="slot-meta">Mark City 1F/B1｜12/31 營業 09:00–19:00</div>
+        <p class="slot-desc">買「味の浜藤」烤魚便當／古市庵散壽司車上吃。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-26" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-26" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_shibuya_foodshow.jpg" alt="涉谷 Mark City（1F/B1 東急 Foodshow 買便當＋5F 搭巴士）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Shibuya%20Tokyu%20Foodshow%20Mark%20City" target="_blank" rel="noopener">📍 涉谷 東急 Foodshow</a></div>
+          <div class="slot-photos-collapse" id="slot-p-26">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '涉谷 Mark City（1F/B1 東急 Foodshow 買便當＋5F 搭巴士）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_shibuya_foodshow.jpg" alt="涉谷 Mark City（1F/B1 東急 Foodshow 買便當＋5F 搭巴士）" loading="lazy"></div>
+              <figcaption>涉谷 Mark City（1F/B1 東急 Foodshow 買便當＋5F 搭巴士）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot alert">
+      <div class="slot-time">11:30–13:37</div>
+      <div class="slot-body">
+        <div class="slot-title">🚌 高速巴士 ≪2031 便≫ 往河口湖</div>
+        <div class="slot-meta">涉谷 Mark City 5F（Excel Hotel Tokyu 前）</div>
+        <p class="slot-desc">⚠️ <b>11:15 前到達！</b>於手機離線相簿出示高速巴士電子車票上車（車內附洗手間）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-27" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-27" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_01_markcity_bus.jpg" alt="涉谷 Mark City 5F 高速巴士乘車處（11:30 發車）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Shibuya%20Mark%20City%20Highway%20Bus%20Terminal%205F" target="_blank" rel="noopener">📍 涉谷 Mark City 5F 巴士站</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20Station" target="_blank" rel="noopener">📍 河口湖駅</a></div>
+          <div class="slot-photos-collapse" id="slot-p-27">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '涉谷 Mark City 5F 高速巴士乘車處（11:30 發車）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_01_markcity_bus.jpg" alt="涉谷 Mark City 5F 高速巴士乘車處（11:30 發車）" loading="lazy"></div>
+              <figcaption>涉谷 Mark City 5F 高速巴士乘車處（11:30 發車）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">14:00–15:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🏨 富士之山度假式酒店放行李</div>
+        <div class="slot-meta">山梨県富士河口湖町船津 2192｜+81-555-83-5550</div>
+        <p class="slot-desc">河口湖駅搭的士約 5–7 分鐘（無接駁車）；16:00 起進房。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-28" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-28" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_02_fujisan_resort.jpg" alt="富士之山度假式酒店夜景（連住 2 晚）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fujisan%20Resort%20Hotel%20Fujikawaguchiko" target="_blank" rel="noopener">📍 富士之山度假式酒店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-28">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '富士之山度假式酒店夜景（連住 2 晚）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_02_fujisan_resort.jpg" alt="富士之山度假式酒店夜景（連住 2 晚）" loading="lazy"></div>
+              <figcaption>富士之山度假式酒店夜景（連住 2 晚）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">15:00–20:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🎢 富士急樂園 ＋ San-X Paradise 跨年燈飾</div>
+        <div class="slot-meta">12/31 09:00–25:00｜Q-ILLUMI 16:00 點燈</div>
+        <p class="slot-desc">入園免費！現場視排隊買單項設施票或午後票（¥4,100–¥6,000）。必玩拉拉熊＆角落小夥伴專區！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-29" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-29" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_03_fujiq_highland.jpg" alt="富士急樂園與冬季富士山（12/31 營業至 25:00）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d4_04_sanx_paradise.jpg" alt="富士急 San-X Paradise（拉拉熊＆角落小夥伴專區）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fuji-Q%20Highland" target="_blank" rel="noopener">📍 富士急樂園</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fuji-Q%20Highland%20Yamanashi" target="_blank" rel="noopener">📍 San-X Paradise 專區</a></div>
+          <div class="slot-photos-collapse" id="slot-p-29">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '富士急樂園與冬季富士山（12/31 營業至 25:00）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_03_fujiq_highland.jpg" alt="富士急樂園與冬季富士山（12/31 營業至 25:00）" loading="lazy"></div>
+              <figcaption>富士急樂園與冬季富士山（12/31 營業至 25:00）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '富士急 San-X Paradise（拉拉熊＆角落小夥伴專區）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_04_sanx_paradise.jpg" alt="富士急 San-X Paradise（拉拉熊＆角落小夥伴專區）" loading="lazy"></div>
+              <figcaption>富士急 San-X Paradise（拉拉熊＆角落小夥伴專區）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">18:30–20:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🍕 跨年晚餐首選：MACARONI CLUB</div>
+        <div class="slot-meta">Highland Resort 1F（直結園區）｜17:00–20:30</div>
+        <p class="slot-desc">窯烤 Pizza／意粉（建議致電 <code>0555-22-1000</code> 或 TableCheck 訂位）。備案：FUJIYAMA TERRACE、Sarasvati。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-30" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-30" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_05_macaroni_ext.jpg" alt="MACARONI CLUB（Highland Resort 1F 餐廳外觀）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d4_06_macaroni_pizza.jpg" alt="MACARONI CLUB 窯烤瑪格麗特 Pizza" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=MACARONI%20CLUB%20Highland%20Resort%20Hotel%20Fuji-Q" target="_blank" rel="noopener">📍 MACARONI CLUB</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=FUJIYAMA%20TERRACE%20Highland%20Resort" target="_blank" rel="noopener">📍 FUJIYAMA TERRACE</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Sarasvati%20Kawaguchiko" target="_blank" rel="noopener">📍 Sarasvati 河口湖</a></div>
+          <div class="slot-photos-collapse" id="slot-p-30">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'MACARONI CLUB（Highland Resort 1F 餐廳外觀）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_05_macaroni_ext.jpg" alt="MACARONI CLUB（Highland Resort 1F 餐廳外觀）" loading="lazy"></div>
+              <figcaption>MACARONI CLUB（Highland Resort 1F 餐廳外觀）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'MACARONI CLUB 窯烤瑪格麗特 Pizza')">
+              <div class="photo-box"><img src="assets/images/photos/d4_06_macaroni_pizza.jpg" alt="MACARONI CLUB 窯烤瑪格麗特 Pizza" loading="lazy"></div>
+              <figcaption>MACARONI CLUB 窯烤瑪格麗特 Pizza</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">21:00 後</div>
+      <div class="slot-body">
+        <div class="slot-title">🎆 跨年燈飾倒數 或 返酒店跨年</div>
+        <div class="slot-meta">的士約 5 分鐘</div>
+        <p class="slot-desc">⚠️ 步成、小作 12/31–1/1 公休；Gusto 16:00 打烊，切勿白跑！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-31" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-31" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_02_fujisan_resort.jpg" alt="富士之山度假式酒店夜景（連住 2 晚）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fujisan%20Resort%20Hotel%20Fujikawaguchiko" target="_blank" rel="noopener">📍 富士之山度假式酒店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-31">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '富士之山度假式酒店夜景（連住 2 晚）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_02_fujisan_resort.jpg" alt="富士之山度假式酒店夜景（連住 2 晚）" loading="lazy"></div>
+              <figcaption>富士之山度假式酒店夜景（連住 2 晚）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="day-footer-nav">
+      <button type="button" class="btn soft day-nav-btn" onclick="goPage('day3')">⬅️ Day 3</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn day-nav-btn" onclick="goPage('day5')">Day 5 ➡️</button>
+    </div>
+</section>
+
+<!-- ==================== DAY 5 ==================== -->
+<section id="page-day5" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day5.jpg" alt="Day 5 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">✿ DAY 5｜2027/01/01（週五・元日）</div>
+    <h1>山中湖天鵝 ＆ 湖景鬆餅 ＆ 日落富士山 Chill Day</h1>
+    <p>🎫 啟用富士山觀光巴士 1 日券（手機出示電子憑證）｜☀️ 朝早 06–12 時晴朗最清！</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day5', this)">📂 展開全日相片</button>
+    </div>
+  <div class="timeline">
+    
+    <div class="slot highlight">
+      <div class="slot-time">09:30–11:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🦢 平野之濱 ＆ 白鳥之濱（逆富士＋天鵝）</div>
+        <div class="slot-meta">河口湖站搭ふじっ湖号（使用 1 日券）</div>
+        <p class="slot-desc">朝早順光兼雲量最少！平野之濱人少好影，白鳥之濱入口可買 ¥200 飼料餵天鵝。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-32" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-32" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d5_01_swan_lake.jpg" alt="山中湖白鳥之濱天鵝與雪頂富士山（早上能見度最佳）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Hiranohama%20Lake%20Yamanaka" target="_blank" rel="noopener">📍 平野之濱</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Shiratorihama%20Lake%20Yamanaka" target="_blank" rel="noopener">📍 白鳥之濱</a></div>
+          <div class="slot-photos-collapse" id="slot-p-32">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '山中湖白鳥之濱天鵝與雪頂富士山（早上能見度最佳）')">
+              <div class="photo-box"><img src="assets/images/photos/d5_01_swan_lake.jpg" alt="山中湖白鳥之濱天鵝與雪頂富士山（早上能見度最佳）" loading="lazy"></div>
+              <figcaption>山中湖白鳥之濱天鵝與雪頂富士山（早上能見度最佳）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">11:00–12:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🥞 湖景早午餐：THE PARK 山中湖</div>
+        <div class="slot-meta">平野湖畔步行可達｜限時 45 分鐘</div>
+        <p class="slot-desc">人氣湖景舒芙蕾鬆餅（出發前確認 1/1 營業）。✅ 元日確定營業備案：Hotel Mount Fuji 正月自助餐（¥3,800，<code>0555-62-2111</code>）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-33" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-33" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d5_02_the_park_view.jpg" alt="THE PARK 山中湖（人氣富士山湖景露台座位）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d5_03_the_park_menu.jpg" alt="THE PARK 官方舒芙蕾鬆餅餐牌" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=THE%20PARK%20Yamanakako" target="_blank" rel="noopener">📍 THE PARK 山中湖</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Mount%20Fuji%20Yamanakako" target="_blank" rel="noopener">📍 備案：Hotel Mount Fuji</a></div>
+          <div class="slot-photos-collapse" id="slot-p-33">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'THE PARK 山中湖（人氣富士山湖景露台座位）')">
+              <div class="photo-box"><img src="assets/images/photos/d5_02_the_park_view.jpg" alt="THE PARK 山中湖（人氣富士山湖景露台座位）" loading="lazy"></div>
+              <figcaption>THE PARK 山中湖（人氣富士山湖景露台座位）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'THE PARK 官方舒芙蕾鬆餅餐牌')">
+              <div class="photo-box"><img src="assets/images/photos/d5_03_the_park_menu.jpg" alt="THE PARK 官方舒芙蕾鬆餅餐牌" loading="lazy"></div>
+              <figcaption>THE PARK 官方舒芙蕾鬆餅餐牌</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">13:30–15:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🍰 森林木屋蛋糕：Paper Moon</div>
+        <div class="slot-meta">11:00–17:00（10 歲以上內用）</div>
+        <p class="slot-desc">人氣水果派／芝士蛋糕配紅茶，超適合不喝咖啡的 Nicole！出發前確認 1/1 營業。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-34" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-34" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d5_04_paper_moon.jpg" alt="Paper Moon 山中湖（森林木屋蘋果派與手作蛋糕）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Paper%20Moon%20Yamanakako" target="_blank" rel="noopener">📍 Paper Moon 山中湖</a></div>
+          <div class="slot-photos-collapse" id="slot-p-34">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'Paper Moon 山中湖（森林木屋蘋果派與手作蛋糕）')">
+              <div class="photo-box"><img src="assets/images/photos/d5_04_paper_moon.jpg" alt="Paper Moon 山中湖（森林木屋蘋果派與手作蛋糕）" loading="lazy"></div>
+              <figcaption>Paper Moon 山中湖（森林木屋蘋果派與手作蛋糕）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">15:30–16:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🌇 日落全景：山中湖パノラマ台</div>
+        <div class="slot-meta">24 小時開放｜近平野區</div>
+        <p class="slot-desc">居高臨下飽覽山中湖＋夕陽染紅的冬季富士山！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-35" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-35" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d5_05_panorama_sunset.jpg" alt="山中湖パノラマ台夕陽富士山全景（15:30 必看日落）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Yamanakako%20Panorama%20Dai" target="_blank" rel="noopener">📍 山中湖パノラマ台</a></div>
+          <div class="slot-photos-collapse" id="slot-p-35">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '山中湖パノラマ台夕陽富士山全景（15:30 必看日落）')">
+              <div class="photo-box"><img src="assets/images/photos/d5_05_panorama_sunset.jpg" alt="山中湖パノラマ台夕陽富士山全景（15:30 必看日落）" loading="lazy"></div>
+              <figcaption>山中湖パノラマ台夕陽富士山全景（15:30 必看日落）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">16:45–17:45</div>
+      <div class="slot-body">
+        <div class="slot-title">🏨 提早返富士之山度假式酒店休息</div>
+        <div class="slot-meta">搭巴士／的士回船津</div>
+        <p class="slot-desc">紅富士の湯裝修至 2027/3；直接回酒店暖身充電避開傍晚寒風。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-36" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-36" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d4_02_fujisan_resort.jpg" alt="富士之山度假式酒店夜景（連住 2 晚）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fujisan%20Resort%20Hotel%20Fujikawaguchiko" target="_blank" rel="noopener">📍 富士之山度假式酒店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-36">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '富士之山度假式酒店夜景（連住 2 晚）')">
+              <div class="photo-box"><img src="assets/images/photos/d4_02_fujisan_resort.jpg" alt="富士之山度假式酒店夜景（連住 2 晚）" loading="lazy"></div>
+              <figcaption>富士之山度假式酒店夜景（連住 2 晚）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot alert">
+      <div class="slot-time">18:00–20:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🥩 元旦晚餐首選：炭火焼肉 鉄庵</div>
+        <div class="slot-meta">船津 6799（步行 5 分）｜人均約 ¥3,800</div>
+        <p class="slot-desc">⚠️ 出發前務必致電 <code>0555-72-2929</code> 確認 1/1 營業並訂位！✅ 已核實營業備案：Sarasvati（步行 8 分，<code>0555-28-7282</code>）、ほうとう不動。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-37" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-37" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d5_06_tetsuan_yakiniku.jpg" alt="炭火焼肉 鉄庵 河口湖（元旦晚餐首選古民家）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Sumibi%20Yakiniku%20Tetsuan%20Kawaguchiko" target="_blank" rel="noopener">📍 炭火焼肉 鉄庵</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Sarasvati%20Kawaguchiko" target="_blank" rel="noopener">📍 備案：Sarasvati</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Houtou%20Fudou%20Kawaguchiko" target="_blank" rel="noopener">📍 備案：ほうとう不動</a></div>
+          <div class="slot-photos-collapse" id="slot-p-37">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '炭火焼肉 鉄庵 河口湖（元旦晚餐首選古民家）')">
+              <div class="photo-box"><img src="assets/images/photos/d5_06_tetsuan_yakiniku.jpg" alt="炭火焼肉 鉄庵 河口湖（元旦晚餐首選古民家）" loading="lazy"></div>
+              <figcaption>炭火焼肉 鉄庵 河口湖（元旦晚餐首選古民家）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="day-footer-nav">
+      <button type="button" class="btn soft day-nav-btn" onclick="goPage('day4')">⬅️ Day 4</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn day-nav-btn" onclick="goPage('day6')">Day 6 ➡️</button>
+    </div>
+</section>
+
+<!-- ==================== DAY 6 ==================== -->
+<section id="page-day6" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day6.jpg" alt="Day 6 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">♪ DAY 6｜2027/01/02（週六）｜富士山三日之中最晴朗！</div>
+    <h1>下吉田本町通 ＆ 河口湖纜車布丁 → 高速巴士返秋葉原</h1>
+    <p>🏨 VIA INN 秋葉原｜⚠️ 記得今日 16:05 開放回程 HB2327 網上預辦登機！</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day6', this)">📂 展開全日相片</button>
+    </div>
+  <div class="timeline">
+    
+    <div class="slot ">
+      <div class="slot-time">09:30–09:50</div>
+      <div class="slot-body">
+        <div class="slot-title">🧳 退房 ＆ 河口湖站寄放行李</div>
+        <div class="slot-meta">10:00 前退房</div>
+        <p class="slot-desc">搭的士往河口湖駅寄放過夜袋於投幣置物櫃（備 ¥100 硬幣！）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-38" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-38" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d6_kawaguchiko_station.jpg" alt="河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20Station" target="_blank" rel="noopener">📍 河口湖駅</a></div>
+          <div class="slot-photos-collapse" id="slot-p-38">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）')">
+              <div class="photo-box"><img src="assets/images/photos/d6_kawaguchiko_station.jpg" alt="河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）" loading="lazy"></div>
+              <figcaption>河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">10:00–12:30</div>
+      <div class="slot-body">
+        <div class="slot-title">📸 下吉田：本町通商店街、日川時計店、Q-STA</div>
+        <div class="slot-meta">富士急行線往「下吉田駅」｜Q-STA 10:00–18:00</div>
+        <p class="slot-desc">1/2 全日晴朗能見度最高，最適合影下吉田復古街道與富士山全貌！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-39" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-39" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d6_01_honcho_street.jpg" alt="下吉田本町通商店街與富士山（上午經典打卡點）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Honcho%20Street%20Fujiyoshida" target="_blank" rel="noopener">📍 本町通商店街</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Hikawa%20Clock%20Shop%20Fujiyoshida" target="_blank" rel="noopener">📍 日川時計店</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Q-STA%20Fujisan%20Station" target="_blank" rel="noopener">📍 Q-STA 富士山駅</a></div>
+          <div class="slot-photos-collapse" id="slot-p-39">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '下吉田本町通商店街與富士山（上午經典打卡點）')">
+              <div class="photo-box"><img src="assets/images/photos/d6_01_honcho_street.jpg" alt="下吉田本町通商店街與富士山（上午經典打卡點）" loading="lazy"></div>
+              <figcaption>下吉田本町通商店街與富士山（上午經典打卡點）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">12:45–17:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🚡 河口湖：LAWSON、天上山纜車、布丁＆吐司</div>
+        <div class="slot-meta">改用 Suica／單程巴士（1 日券僅限 1/1）</div>
+        <p class="slot-desc">拍 LAWSON → 天上山公園全景纜車 → 必買 Fuji Pudding ＆ Fujisan Shokupan 吐司 → 大石公園 BRAND NEW DAY。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-40" data-count="4" onclick="toggleSlotPhotos(this)">📸 查看實景相片（4 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-40" data-count="4" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d6_02_lawson_fuji.jpg" alt="河口湖站前 LAWSON 富士山" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d6_03_ropeway.jpg" alt="河口湖天上山公園 富士山全景纜車" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d6_04_fujisan_shokupan.jpg" alt="FUJISAN SHOKUPAN（人氣富士山造型吐司）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d6_05_fuji_pudding.jpg" alt="河口湖 ふじさんプリン（Fuji Pudding 富士山布丁）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（4 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Lawson%20Kawaguchiko%20Station" target="_blank" rel="noopener">📍 河口湖 LAWSON</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Mt.%20Fuji%20Panoramic%20Ropeway%20Kawaguchiko" target="_blank" rel="noopener">📍 天上山纜車</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Fujisan%20Pudding%20Kawaguchiko" target="_blank" rel="noopener">📍 Fuji Pudding</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=FUJISAN%20SHOKUPAN%20Kawaguchiko" target="_blank" rel="noopener">📍 FUJISAN SHOKUPAN</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=BRAND%20NEW%20DAY%20COFFEE%20Fuji%20Oishi%20Hanaterrace" target="_blank" rel="noopener">📍 BRAND NEW DAY</a></div>
+          <div class="slot-photos-collapse" id="slot-p-40">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '河口湖站前 LAWSON 富士山')">
+              <div class="photo-box"><img src="assets/images/photos/d6_02_lawson_fuji.jpg" alt="河口湖站前 LAWSON 富士山" loading="lazy"></div>
+              <figcaption>河口湖站前 LAWSON 富士山</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '河口湖天上山公園 富士山全景纜車')">
+              <div class="photo-box"><img src="assets/images/photos/d6_03_ropeway.jpg" alt="河口湖天上山公園 富士山全景纜車" loading="lazy"></div>
+              <figcaption>河口湖天上山公園 富士山全景纜車</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'FUJISAN SHOKUPAN（人氣富士山造型吐司）')">
+              <div class="photo-box"><img src="assets/images/photos/d6_04_fujisan_shokupan.jpg" alt="FUJISAN SHOKUPAN（人氣富士山造型吐司）" loading="lazy"></div>
+              <figcaption>FUJISAN SHOKUPAN（人氣富士山造型吐司）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '河口湖 ふじさんプリン（Fuji Pudding 富士山布丁）')">
+              <div class="photo-box"><img src="assets/images/photos/d6_05_fuji_pudding.jpg" alt="河口湖 ふじさんプリン（Fuji Pudding 富士山布丁）" loading="lazy"></div>
+              <figcaption>河口湖 ふじさんプリン（Fuji Pudding 富士山布丁）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot alert">
+      <div class="slot-time">18:15–20:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🚌 高速巴士 ≪104 便≫ 返秋葉原</div>
+        <div class="slot-meta">河口湖駅 2 號巴士站 → JR 秋葉原東口</div>
+        <p class="slot-desc">⚠️ <b>18:00 前候車！</b>手機出示電子車票直達 JR 秋葉原駅中央改札口（東口）交通廣場。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-41" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-41" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d6_kawaguchiko_station.jpg" alt="河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20Station%20Bus%20Terminal" target="_blank" rel="noopener">📍 河口湖駅 2 號巴士站</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Akihabara%20Station%20Central%20Exit%20Bus%20Stop" target="_blank" rel="noopener">📍 JR 秋葉原東口巴士站</a></div>
+          <div class="slot-photos-collapse" id="slot-p-41">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）')">
+              <div class="photo-box"><img src="assets/images/photos/d6_kawaguchiko_station.jpg" alt="河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）" loading="lazy"></div>
+              <figcaption>河口湖駅與富士山全景（寄放行李＋2 號月台返秋葉原）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">20:45–21:05</div>
+      <div class="slot-body">
+        <div class="slot-title">🏨 入住 VIA INN 秋葉原</div>
+        <div class="slot-meta">東京都千代田区神田須田町 2-19-4（步行 5–6 分）｜+81-3-5577-5489</div>
+        <p class="slot-desc">放下行李及領取寄來的大行李箱，即刻出門吃宵夜！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-42" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-42" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d7_01_viainn_akihabara.jpg" alt="VIA INN 秋葉原（10:00 前悠閒退房）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=VIA%20INN%20Akihabara%20Tokyo" target="_blank" rel="noopener">📍 VIA INN 秋葉原</a></div>
+          <div class="slot-photos-collapse" id="slot-p-42">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'VIA INN 秋葉原（10:00 前悠閒退房）')">
+              <div class="photo-box"><img src="assets/images/photos/d7_01_viainn_akihabara.jpg" alt="VIA INN 秋葉原（10:00 前悠閒退房）" loading="lazy"></div>
+              <figcaption>VIA INN 秋葉原（10:00 前悠閒退房）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">21:15–22:45</div>
+      <div class="slot-body">
+        <div class="slot-title">🦀 晚餐：24H 磯丸水產 秋葉原店</div>
+        <div class="slot-meta">24 小時營業</div>
+        <p class="slot-desc">現烤蟹味噌甲羅燒、帆立貝與海鮮丼，零時間壓力！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-43" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-43" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d6_06_isomaru.jpg" alt="秋葉原 磯丸水產（24H 招牌現烤蟹味噌甲羅燒）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Isomaru%20Suisan%20Akihabara" target="_blank" rel="noopener">📍 磯丸水產 秋葉原店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-43">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '秋葉原 磯丸水產（24H 招牌現烤蟹味噌甲羅燒）')">
+              <div class="photo-box"><img src="assets/images/photos/d6_06_isomaru.jpg" alt="秋葉原 磯丸水產（24H 招牌現烤蟹味噌甲羅燒）" loading="lazy"></div>
+              <figcaption>秋葉原 磯丸水產（24H 招牌現烤蟹味噌甲羅燒）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="day-footer-nav">
+      <button type="button" class="btn soft day-nav-btn" onclick="goPage('day5')">⬅️ Day 5</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn day-nav-btn" onclick="goPage('day7')">Day 7 ➡️</button>
+    </div>
+</section>
+
+<!-- ==================== DAY 7 ==================== -->
+<section id="page-day7" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_day7.jpg" alt="Day 7 專屬玉桂狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge pink">★ DAY 7｜2027/01/03（週日）</div>
+    <h1>悠閒退房 → 成田 T2 盡情採買 → 平安返港！</h1>
+    <p>✈️ 大灣區航空 HB2327｜16:05 成田 T2 → 20:45 香港 T1</p>
+  </div>
+  
+    <div class="preview-mode-bar">
+      <span class="pmb-title">📸 每個時段下可直接按細縮圖展開大圖</span>
+      <button type="button" class="pmb-chip expand-all-btn" onclick="toggleAllDayPhotos('day7', this)">📂 展開全日相片</button>
+    </div>
+  <div class="timeline">
+    
+    <div class="slot ">
+      <div class="slot-time">09:30–10:00</div>
+      <div class="slot-body">
+        <div class="slot-title">🏨 退房 VIA INN 秋葉原</div>
+        <div class="slot-meta">退房時間 06:00–10:00</div>
+        <p class="slot-desc">最後一天上午零趕路壓力！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-44" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-44" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d7_01_viainn_akihabara.jpg" alt="VIA INN 秋葉原（10:00 前悠閒退房）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=VIA%20INN%20Akihabara%20Tokyo" target="_blank" rel="noopener">📍 VIA INN 秋葉原</a></div>
+          <div class="slot-photos-collapse" id="slot-p-44">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, 'VIA INN 秋葉原（10:00 前悠閒退房）')">
+              <div class="photo-box"><img src="assets/images/photos/d7_01_viainn_akihabara.jpg" alt="VIA INN 秋葉原（10:00 前悠閒退房）" loading="lazy"></div>
+              <figcaption>VIA INN 秋葉原（10:00 前悠閒退房）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">10:00–11:35</div>
+      <div class="slot-body">
+        <div class="slot-title">🚄 JR 日暮里 → 京成 Skyliner → 成田 T2</div>
+        <div class="slot-meta">建議搭 10:40 或 11:00 班次</div>
+        <p class="slot-desc">約 11:20–11:40 抵達成田 T2，預留 3.5–4 小時輕鬆逛。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-45" data-count="2" onclick="toggleSlotPhotos(this)">📸 查看實景相片（2 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-45" data-count="2" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d1_01_skyliner.jpg" alt="京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）" loading="lazy"><img class="mini-thumb" src="assets/images/photos/d7_02_narita_airport.jpg" alt="成田國際機場全景（預留 3.5–4 小時輕鬆採買）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（2 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Nippori%20Station%20Tokyo" target="_blank" rel="noopener">📍 JR 日暮里駅</a><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%202" target="_blank" rel="noopener">📍 成田機場 T2</a></div>
+          <div class="slot-photos-collapse" id="slot-p-45">
+            <div class="slot-photo-grid multi">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）')">
+              <div class="photo-box"><img src="assets/images/photos/d1_01_skyliner.jpg" alt="京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）" loading="lazy"></div>
+              <figcaption>京成 Skyliner（成田 T2 直達日暮里最快 36 分鐘）</figcaption>
+            </figure>
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '成田國際機場全景（預留 3.5–4 小時輕鬆採買）')">
+              <div class="photo-box"><img src="assets/images/photos/d7_02_narita_airport.jpg" alt="成田國際機場全景（預留 3.5–4 小時輕鬆採買）" loading="lazy"></div>
+              <figcaption>成田國際機場全景（預留 3.5–4 小時輕鬆採買）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">11:40–13:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🛍️ 成田 T2 出境前 4F 商店街購物 ＆ 午餐</div>
+        <div class="slot-meta">4F 伴手禮、動漫店與餐廳</div>
+        <p class="slot-desc">享用最後一頓日式午餐，將液體、布丁及大件手信收進託運行李（20kg/人）。</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-46" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-46" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d7_03_narita_t2_4f.jpg" alt="成田 T2 出境前 4F 商店街＆餐廳樓層地圖" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%202" target="_blank" rel="noopener">📍 成田機場 T2</a></div>
+          <div class="slot-photos-collapse" id="slot-p-46">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '成田 T2 出境前 4F 商店街＆餐廳樓層地圖')">
+              <div class="photo-box"><img src="assets/images/photos/d7_03_narita_t2_4f.jpg" alt="成田 T2 出境前 4F 商店街＆餐廳樓層地圖" loading="lazy"></div>
+              <figcaption>成田 T2 出境前 4F 商店街＆餐廳樓層地圖</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot highlight">
+      <div class="slot-time">13:30–15:30</div>
+      <div class="slot-body">
+        <div class="slot-title">🎁 辦理登機託運 → 出境後 3F Fa-So-La 免稅店</div>
+        <div class="slot-meta">起飛前 2.5 小時託運（網登截止 14:35）</div>
+        <p class="slot-desc">最後補貨：白色戀人、東京芭娜娜、薯條三兄弟、ROYCE、藥妝！</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-47" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-47" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d7_04_fasola_dutyfree.jpg" alt="成田 T2 出境後 Fa-So-La SOUVENIR 免稅店" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita%20Airport%20Terminal%202%20Fa-So-La" target="_blank" rel="noopener">📍 成田 T2 Fa-So-La 免稅店</a></div>
+          <div class="slot-photos-collapse" id="slot-p-47">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '成田 T2 出境後 Fa-So-La SOUVENIR 免稅店')">
+              <div class="photo-box"><img src="assets/images/photos/d7_04_fasola_dutyfree.jpg" alt="成田 T2 出境後 Fa-So-La SOUVENIR 免稅店" loading="lazy"></div>
+              <figcaption>成田 T2 出境後 Fa-So-La SOUVENIR 免稅店</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="slot ">
+      <div class="slot-time">16:05–20:45</div>
+      <div class="slot-body">
+        <div class="slot-title">✈️ 成田 T2 → 香港 T1（HB2327）</div>
+        <div class="slot-meta">飛行 5h40m</div>
+        <p class="slot-desc">滿載戰利品平安返港，旅程圓滿結束 ♥</p>
+        
+        <div class="slot-media-wrap">
+          <div class="slot-actions-row">
+            <button type="button" class="slot-action-btn photo-toggle-btn mode-a-el" data-target="slot-p-48" data-count="1" onclick="toggleSlotPhotos(this)">📸 查看實景相片（1 張）▾</button>
+            <button type="button" class="thumb-preview-bar mode-b-el" data-target="slot-p-48" data-count="1" onclick="toggleSlotPhotos(this)">
+              <span class="thumb-strip"><img class="mini-thumb" src="assets/images/photos/d7_05_gba_plane.jpg" alt="大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）" loading="lazy"></span>
+              <span class="thumb-label">📸 按此展開大圖（1 張）▾</span>
+            </button>
+            
+          </div>
+          <div class="slot-maps-row"><a class="slot-action-btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20International%20Airport%20Terminal%201" target="_blank" rel="noopener">📍 香港國際機場 T1</a></div>
+          <div class="slot-photos-collapse" id="slot-p-48">
+            <div class="slot-photo-grid single">
+            <figure class="photo-card inline-photo-card" onclick="openLightbox(this.querySelector('img').src, '大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）')">
+              <div class="photo-box"><img src="assets/images/photos/d7_05_gba_plane.jpg" alt="大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）" loading="lazy"></div>
+              <figcaption>大灣區航空 Boeing 737-800（16:05 HB2327 平安返港）</figcaption>
+            </figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="day-footer-nav">
+      <button type="button" class="btn soft day-nav-btn" onclick="goPage('day6')">⬅️ Day 6</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('home')">🏠 回首頁</button>
+      <button type="button" class="btn pink day-nav-btn" onclick="goPage('maps')">🗺️ 睇互動地圖</button>
+    </div>
+</section>
+
+<!-- ==================== INTERACTIVE GOOGLE MY MAPS ==================== -->
+<section id="page-maps" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_maps.jpg" alt="地圖分頁專屬大耳狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">🗺️ GOOGLE MY MAPS｜直接喺網站內互動瀏覽</div>
+    <h1>東京 ＆ 富士山 7 天專屬 My Map</h1>
+    <p>已經直接嵌入你嘅 Google My Maps！可以直接喺下面雙指縮放、點選圖釘，或者一鍵跳去手機 Google Maps App 開啟導航。</p>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="btn pink" href="https://www.google.com/maps/d/viewer?mid=1OpoDXq2TP2oFebzjznS0H-U0rwXQraw" target="_blank" rel="noopener">🗺️ 用 Google Maps 開啟我嘅 My Map</a>
+      <button type="button" class="btn soft" onclick="goPage('home')">🏠 返回首頁</button>
+    </div>
+  </div>
+  <div class="map-frame-wrap">
+    <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1OpoDXq2TP2oFebzjznS0H-U0rwXQraw" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Tokyo & Mt. Fuji My Map"></iframe>
+  </div>
+  <div class="card butter" style="font-size:13.2px;">
+    💡 <b>小貼士</b>：如果嵌入地圖顯示需要登入或權限，請到你的 Google My Maps 按「分享」→ 開啟<b>「知道連結的人都能檢視」</b>，呢個網站畫面就會即時直接顯示全部景點標記！
+  </div>
+</section>
+
+<!-- ==================== LIVE WEATHER ==================== -->
+<section id="page-weather" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_weather.jpg" alt="天氣分頁專屬大耳狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge">☁️ LIVE OFFICIAL WEATHER｜日本氣象廳 JMA 每日自動更新</div>
+    <h1>東京市區 ＆ 富士山（河口湖／山中湖）同步即時預報</h1>
+    <p>每次打開網站都會自動連接日本氣象廳（JMA）官方公開資料，即時同步兩地氣溫、降雨與富士山能見度！</p>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <button type="button" class="btn" onclick="loadAllWeather()">🔄 立即重新整理最新預報</button>
+      <span id="update-status" class="pill sky">⏳ 正在連接日本氣象廳...</span>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="pill sky">🗼 東京都（23 區・官方 JMA）</span>
+        <span id="jma-tokyo-time" style="font-size:11.5px;color:var(--cocoa-soft);">讀取中...</span>
+      </div>
+      <div id="jma-tokyo-box" style="font-size:13.8px;">正在獲取氣象廳東京預報...</div>
+    </div>
+    <div class="card pink">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="pill pink">🗻 山梨縣 東部・富士五湖（官方 JMA）</span>
+        <span id="jma-fuji-time" style="font-size:11.5px;color:var(--cocoa-soft);">讀取中...</span>
+      </div>
+      <div id="jma-fuji-box" style="font-size:13.8px;">正在獲取氣象廳富士五湖預報...</div>
+    </div>
+  </div>
+  <div class="vis-meter-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="pill sky">🗻 今日富士山能見度指標（1–10 分）</span>
+        <div style="font-size:12.5px;color:var(--cocoa-soft);margin-top:3px;">即時依據日本氣象廳 JMA 數值模式雲量與降雨機率換算（對照日本 <b>fuji-san.info</b> 1–10 級指標）</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="vis-score-big" id="today-vis-score">-- / 10</div>
+        <div style="font-size:12px;font-weight:800;color:var(--mint-deep);" id="today-vis-label">讀取中...</div>
+      </div>
+    </div>
+    <div class="vis-bar-track"><div class="vis-bar-fill" id="today-vis-bar"></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      <a class="btn pink" href="https://fuji-san.info/" target="_blank" rel="noopener">🗻 查看日本官方 fuji-san.info（1–10 指數）</a>
+      <a class="btn soft" href="https://tenki.jp/forecast/3/22/4920/19430/" target="_blank" rel="noopener">🌤️ 日本氣象協會 tenki.jp 河口湖</a>
+    </div>
+  </div>
+
+  <div class="section-title">🌤️ 未來 7 日同步對照（東京 vs 富士河口湖町｜附 1–10 能見度指標）</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>日期</th><th>東京市區</th><th>富士河口湖町</th><th>富士山能見度（1–10）</th></tr></thead>
+      <tbody id="forecast-tbody"><tr><td colspan="4" style="text-align:center;padding:18px;color:var(--cocoa-soft);">正在同步日本氣象廳資料...</td></tr></tbody>
+    </table>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a class="btn" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">🏛️ 日本氣象廳 JMA</a>
+    <a class="btn pink" href="https://fuji-san.info/" target="_blank" rel="noopener">🗻 fuji-san.info（1–10 指數）</a>
+    <a class="btn soft" href="https://weathernews.jp/onebox/tenki/yamanashi/19430/" target="_blank" rel="noopener">📡 Weathernews 河口湖</a>
+    <a class="btn soft" href="https://www.fujikawaguchiko.net/livecamera/" target="_blank" rel="noopener">📹 河口湖即時鏡頭</a>
+  </div>
+</section>
+
+<!-- ==================== CHECKLIST ==================== -->
+<section id="page-checklist" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_checklist.jpg" alt="出發清單分頁專屬大耳狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge pink">✅ INTERACTIVE CHECKLIST｜自動記憶打勾進度</div>
+    <h1>出發前未完成事項 ＆ 臨行必 Check 清單</h1>
+    <p>直接點擊打勾即可自動儲存在你的手機瀏覽器！</p>
+    <div class="progress-box">
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px;">
+        <span id="prog-text">已完成 0 / 12 項</span><span id="prog-pct" style="color:var(--pink-deep);">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-bar"></div></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn pink" id="filter-btn" onclick="toggleFilter()">🔍 只看未完成項目</button>
+      <button type="button" class="btn soft" onclick="resetChecks()">↺ 重設全部</button>
+    </div>
+  </div>
+  <div class="card pink">
+    <label class="chk-item"><input type="checkbox" data-id="c1"><span><b>12/27 09:05</b> 網上預辦大灣區航空 HB320 登機（截止 12/28 07:35）</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c2"><span>確認 <b>Visit Japan Web</b> 入境＋海關 QR Code 並截圖存於手機離線相簿</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c3"><span>將機票、酒店、高速巴士及 1/1 觀光巴士電子憑證截圖存於手機相簿</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c4"><span>決定 Day 3 是否買 <b>大耳狗展（KKday 最遲 12/28 23:59）</b></span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c5"><span>致電確認 <b>12/31 MACARONI CLUB（0555-22-1000）</b>及 <b>1/1 炭火焼肉 鉄庵（0555-72-2929）</b></span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c6"><span>確認 <b>1/1 山中湖 THE PARK ＆ Paper Moon</b> 元日營業時間</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c7"><span>檢查兩本護照有效期（至少 6 個月）、信用卡（EDW yellow 不收現金）＆ 行動電源</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c8"><span>日本 eSIM／漫遊 SIM 啟用＋綁定 Apple Wallet Suica／PASMO 儲值</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c9"><span>準備富士山防寒裝備（發熱衣、羽絨、手套、圍巾、暖暖包、防滑鞋）</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c10"><span>準備少量 ¥100 硬幣（河口湖站投幣置物櫃＋神社參拜用）</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c11"><span>準備河口湖 2 日輕便過夜袋（Day 4 朝早由池袋寄大行李到 VIA INN 秋葉原）</span></label>
+    <label class="chk-item"><input type="checkbox" data-id="c12"><span><b>01/02 16:05</b> 網上預辦回程 HB2327 登機（截止 01/03 14:35）</span></label>
+  </div>
+</section>
+
+<!-- ==================== TIPS & FOOD ==================== -->
+<section id="page-tips" class="page">
+  <div class="banner-wrap"><img src="assets/images/banners/banner_food.jpg" alt="美食分頁專屬大耳狗水彩橫幅"></div>
+  <div class="hero">
+    <div class="hero-badge pink">🍮 FOOD &amp; TIPS｜7 天美食總覽 · 避雷清單 · 實用日文</div>
+    <h1>7 天必食餐廳清單、避雷指南 ＆ 實用日文</h1>
+    <p>一次過睇晒 7 日會食嘅和牛、海鮮烤魚、沾麵烏龍、富士山布丁鬆餅同甜品（Day 2 神秘安排照舊保密 ♥）。</p>
+  </div>
+
+  <div class="section-title pink">🍽️ 7 天必食餐廳 ＆ 美食類型總覽（按類型篩選）</div>
+  <div class="food-filter-bar">
+    <button type="button" class="food-chip active" onclick="filterFood('all', this)">✨ 全部（15）</button>
+    <button type="button" class="food-chip" onclick="filterFood('wagyu', this)">🥩 和牛／燒肉</button>
+    <button type="button" class="food-chip" onclick="filterFood('seafood', this)">🐟 海鮮／烤魚</button>
+    <button type="button" class="food-chip" onclick="filterFood('noodle', this)">🍜 沾麵／拉麵／烏龍</button>
+    <button type="button" class="food-chip" onclick="filterFood('dessert', this)">🍮 甜品／布丁／鬆餅</button>
+    <button type="button" class="food-chip" onclick="filterFood('casual', this)">🍕 Pizza／便當／機場</button>
+  </div>
+
+  <div class="grid-2" id="food-grid">
+    <div class="food-card" data-cat="wagyu">
+      <div class="food-head"><span class="pill sky">Day 1 晚餐</span><span class="pill pink">🥩 和牛壽喜燒</span></div>
+      <div class="food-name">WAGYU SUKIYAKI 極〜GOKU〜（池袋東口）</div>
+      <p class="food-desc">招牌和牛壽喜燒，掃碼點單有中英文，可 Walk-in 直接去。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day1')">查看 Day 1 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="noodle">
+      <div class="food-head"><span class="pill sky">Day 1 宵夜選配</span><span class="pill butter">🍜 拉麵／壽司</span></div>
+      <div class="food-name">無敵家拉麵 ／ 天下壽司（池袋）</div>
+      <p class="food-desc">秋葉原返池袋後宵夜備案：濃厚豚骨拉麵或平價迴轉壽司（天下壽司 21:30 截單）。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day1')">查看 Day 1 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="seafood">
+      <div class="food-head"><span class="pill pink">Day 2 早餐／早午餐</span><span class="pill sky">🐟 烤魚 Omakase</span></div>
+      <div class="food-name">築地場外市場 ＆ 焼うお いし川（備選：鮨山治）</div>
+      <p class="food-desc">周杰倫同款人氣烤魚 Omakase、三色丼、玉子燒；備選築地 鮨山治 10 件手握壽司。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day2')">查看 Day 2 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="dessert">
+      <div class="food-head"><span class="pill pink">Day 2 下午茶</span><span class="pill lav">🍮 可麗餅／輕食</span></div>
+      <div class="food-name">豐洲 千客萬來 · 浅草茶屋 たばねのし</div>
+      <p class="food-desc">江戶風情美食街，招牌抹茶／蜜瓜可麗餅＋海景 R.O.STAR 輕食。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day2')">查看 Day 2 →</button></div>
+    </div>
+
+    <div class="food-card mystery" data-cat="all">
+      <div class="food-head"><span class="pill pink">Day 2 晚上</span><span class="pill pink">🎁 神秘美食 ♥</span></div>
+      <div class="food-name">Marco 專屬神秘安排（當晚現場揭曉 ♥）</div>
+      <p class="food-desc">詳情保密 🤫 不用做功課，當晚跟住 Marco 享受二人世界！</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day2')">查看 Day 2 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="noodle">
+      <div class="food-head"><span class="pill butter">Day 3 午餐二選一</span><span class="pill sky">🍜 奶油烏龍／蛋包飯</span></div>
+      <div class="food-name">原宿 麵散 或 EDW yellow Shibuya</div>
+      <p class="food-desc">人氣 Carbonara 乳酪奶油烏龍麵（加明太子），或涉谷爆漿蛋包飯（⚠️ 不收現金）。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day3')">查看 Day 3 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="dessert">
+      <div class="food-head"><span class="pill butter">Day 3 下午茶</span><span class="pill pink">🍰 巴斯克／疏乎厘</span></div>
+      <div class="food-name">Cois Espresso Club ／ Le Souffle（新宿）</div>
+      <p class="food-desc">炙燒巴斯克芝士蛋糕，或雲呢拿／朱古力現焗疏乎厘；涉谷備選喫茶 satella 方塊布丁。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day3')">查看 Day 3 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="noodle">
+      <div class="food-head"><span class="pill butter">Day 3 晚餐</span><span class="pill butter">🍜 濃厚海老沾麵</span></div>
+      <div class="food-name">つけ麺 五ノ神製作所（備選：風雲兒）</div>
+      <p class="food-desc">新宿必食特製海老蕃茄沾麵，濃郁蝦湯配彈牙粗麵！</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day3')">查看 Day 3 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="casual">
+      <div class="food-head"><span class="pill lav">Day 4 午餐</span><span class="pill mint">🍱 巴士便當</span></div>
+      <div class="food-name">涉谷 東急 Foodshow（味の浜藤／古市庵）</div>
+      <p class="food-desc">上高速巴士前買烤魚便當或散壽司，一路睇風景一路食。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day4')">查看 Day 4 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="casual">
+      <div class="food-head"><span class="pill lav">Day 4 跨年晚餐</span><span class="pill pink">🍕 窯烤 Pizza／意粉</span></div>
+      <div class="food-name">MACARONI CLUB（富士急 Highland Resort 1F）</div>
+      <p class="food-desc">直結園區嘅人氣窯烤瑪格麗特 Pizza 同手工意粉（備案：FUJIYAMA TERRACE、Sarasvati）。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day4')">查看 Day 4 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="dessert">
+      <div class="food-head"><span class="pill mint">Day 5 早午餐</span><span class="pill pink">🥞 湖景舒芙蕾鬆餅</span></div>
+      <div class="food-name">THE PARK 山中湖（備案：Hotel Mount Fuji 自助餐）</div>
+      <p class="food-desc">正對富士山湖景露台食超軟綿舒芙蕾鬆餅；元日確定營業備案為 Hotel Mount Fuji 自助餐。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day5')">查看 Day 5 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="dessert">
+      <div class="food-head"><span class="pill mint">Day 5 下午茶</span><span class="pill lav">🥧 森林木屋蛋糕</span></div>
+      <div class="food-name">Paper Moon 山中湖</div>
+      <p class="food-desc">招牌蘋果派、水果批與芝士蛋糕配香濃紅茶，超適合不喝咖啡的 Nicole！</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day5')">查看 Day 5 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="wagyu">
+      <div class="food-head"><span class="pill mint">Day 5 元旦晚餐</span><span class="pill pink">🥩 古民家炭火燒肉</span></div>
+      <div class="food-name">炭火焼肉 鉄庵 河口湖（備案：Sarasvati／ほうとう不動）</div>
+      <p class="food-desc">酒店步行 5 分鐘古民家炭火燒肉（出發前致電 0555-72-2929 確認 1/1 營業）。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day5')">查看 Day 5 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="dessert">
+      <div class="food-head"><span class="pill sky">Day 6 河口湖名物</span><span class="pill pink">🍮 富士山布丁＆吐司</span></div>
+      <div class="food-name">Fuji Pudding ＆ FUJISAN SHOKUPAN（＋BRAND NEW DAY）</div>
+      <p class="food-desc">河口湖必買打卡富士山布丁、超鬆軟富士山造型吐司與大石公園湖景輕食。</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day6')">查看 Day 6 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="seafood">
+      <div class="food-head"><span class="pill sky">Day 6 晚餐</span><span class="pill sky">🦀 24H 海鮮居酒屋</span></div>
+      <div class="food-name">24H 磯丸水產 秋葉原店</div>
+      <p class="food-desc">必點現烤蟹味噌甲羅燒、帆立貝與海鮮丼，24 小時營業零時間壓力！</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day6')">查看 Day 6 →</button></div>
+    </div>
+
+    <div class="food-card" data-cat="casual">
+      <div class="food-head"><span class="pill pink">Day 7 返港前</span><span class="pill butter">🍱 機場日式午餐</span></div>
+      <div class="food-name">成田機場 T2 出境前 4F 商店街餐廳</div>
+      <p class="food-desc">歎最後一餐拉麵／壽司／定食，再輕鬆掃 Fa-So-La 免稅手信返港！</p>
+      <div style="margin-top:4px;"><button type="button" class="pmb-chip" onclick="goPage('day7')">查看 Day 7 →</button></div>
+    </div>
+  </div>
+
+  <div class="section-title">🍮 Nicole 專屬：東京 8 大神級布丁備選清單</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>店名</th><th>地區</th><th>特色亮點</th></tr></thead>
+      <tbody>
+        <tr><td><b>喫茶 satella (サテラ)</b></td><td>涉谷</td><td>煉乳奶油乳酪方塊布丁（Day 3 最順路！）</td></tr>
+        <tr><td><b>EGG Baby Cafe</b></td><td>上野／御徒町</td><td>招牌厚實鮮奶油 × 扎實方塊布丁</td></tr>
+        <tr><td><b>FEBRUARY CAFE</b></td><td>淺草</td><td>大人系苦甜焦糖布丁 × 紅櫻桃鮮奶油</td></tr>
+        <tr><td><b>MAHAKALA (マハカラ)</b></td><td>中目黑</td><td>玻璃瓶滑嫩濃厚奶香布丁</td></tr>
+        <tr><td><b>Heckeln (ヘッケルン)</b></td><td>新橋</td><td>手工昭和經典硬布丁</td></tr>
+        <tr><td><b>AWORKS</b></td><td>學藝大學</td><td>滿滿香草籽、神似芝士蛋糕口感</td></tr>
+        <tr><td><b>OMOTENASHAMOJI</b></td><td>西早稻田</td><td>大球冰淇淋瀑布淋醬布丁</td></tr>
+        <tr><td><b>DEPOT</b></td><td>東京車站</td><td>濃縮咖啡焦糖布丁（適合 Marco！）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title pink">⚠️ 年末年始必睇避雷清單</div>
+  <div class="card butter" style="font-size:14px;line-height:1.85;">
+    • <b>步成・小作（河口湖餺飥名店）</b>：12/31 – 01/01 公休，切勿白跑。<br>
+    • <b>紅富士の湯（山中湖溫泉）</b>：裝修休館至 2027/3。<br>
+    • <b>EDW yellow Shibuya</b>：⚠️ 完全不收現金，須刷卡或 Suica。<br>
+    • <b>河口湖站 1 日巴士券</b>：只限 1/1（Day 5）使用，1/2（Day 6）請改刷 Suica。
+  </div>
+
+  <div class="section-title">🗣️ 實用日文短句（點按鈕一鍵複製）</div>
+  <div class="grid-2">
+    <div class="card"><span class="pill sky">📞 電話訂位</span><div style="font-weight:800;margin:6px 0;" id="jp1">予約をお願いします。1月1日の18時に、2名です。名前はウォン（Wong）です。</div><button type="button" class="btn soft" onclick="copyText('jp1',this)">📋 複製日文</button></div>
+    <div class="card"><span class="pill pink">🎍 問元旦營業</span><div style="font-weight:800;margin:6px 0;" id="jp2">1月1日のディナーは営業していますか？</div><button type="button" class="btn soft" onclick="copyText('jp2',this)">📋 複製日文</button></div>
+    <div class="card"><span class="pill butter">🍵 不喝咖啡</span><div style="font-weight:800;margin:6px 0;" id="jp3">コーヒー以外の飲み物はありますか？</div><button type="button" class="btn soft" onclick="copyText('jp3',this)">📋 複製日文</button></div>
+    <div class="card"><span class="pill mint">🧳 寄存行李</span><div style="font-weight:800;margin:6px 0;" id="jp4">チェックイン前（チェックアウト後）に荷物を預けられますか？</div><button type="button" class="btn soft" onclick="copyText('jp4',this)">📋 複製日文</button></div>
+  </div>
+
+  <div class="section-title pink">💴 現場預計開支預算參考（二人合計）</div>
+  <div class="card" style="font-size:14px;line-height:1.85;">
+    • 機場 Skyliner 來回：約 ¥10,320<br>
+    • 市內交通 ＆ 富士山移動：約 ¥18,000 – ¥25,000<br>
+    • 景點與展覽門票：約 ¥24,000 – ¥34,000<br>
+    • 日常正餐、甜品與餐廳：約 ¥92,000 – ¥124,000<br>
+    • <b>合計（不含購物）：約 ¥144,320 – ¥193,320</b>
+  </div>
+</section>
+
+</main>
+
+<!-- Mobile Bottom Quick Bar -->
+<nav class="bottom-bar">
+  <button type="button" class="bottom-btn active" data-bpage="home" onclick="goPage('home')"><span class="ico">🏠</span>首頁</button>
+  <button type="button" class="bottom-btn" data-bpage="day1" onclick="toggleDropdown(event)"><span class="ico">📅</span>行程表</button>
+  <button type="button" class="bottom-btn" data-bpage="maps" onclick="goPage('maps')"><span class="ico">🗺️</span>地圖</button>
+  <button type="button" class="bottom-btn" data-bpage="weather" onclick="goPage('weather')"><span class="ico">🌤️</span>天氣</button>
+  <button type="button" class="bottom-btn" data-bpage="checklist" onclick="goPage('checklist')"><span class="ico">✅</span>清單</button>
+</nav>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
